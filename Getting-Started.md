@@ -1,0 +1,143 @@
+## 安装
+在你的 `Gemfile`加入：
+```ruby
+gem 'weixin_authorize'
+```
+或者
+```ruby
+gem 'weixin_authorize', git: "https://github.com/lanrion/weixin_authorize.git"
+```
+
+然后:
+```
+bundle
+```
+
+## 基本使用
+
+* 初始化 `WeixinAuthorize::Client` 的实例，传入公众账号的app_id跟app_secret即可。
+
+```ruby
+# 创建一个实例
+$client ||= WeixinAuthorize::Client.new(ENV["APPID"], ENV["APPSECRET"])
+```
+* 为了避免用户填写app_id和app_secret出错，请务必在保存或者更新操作时，对其做验证。
+```ruby
+$client.is_valid? # return true or false
+```
+
+## 高级API调用
+
+### 获取用户管理信息
+
+* [获取用户基本信息](http://mp.weixin.qq.com/wiki/index.php?title=获取用户基本信息)
+
+  `user_info = $client.user(ENV["OPENID"])`
+
+* [获取关注者列表](http://mp.weixin.qq.com/wiki/index.php?title=获取关注者列表)
+
+  `followers = $client.followers`
+
+### [分组管理接口](http://mp.weixin.qq.com/wiki/index.php?title=分组管理接口)
+
+* 创建分组:
+
+  `group = $client.create_group("test")`
+
+* 查询所有分组:
+
+  `groups = $client.groups`
+* 查询用户所在分组:
+
+  `group = $client.get_group_for(ENV["OPENID"])`
+
+* 修改分组名:
+
+  `group = $client.update_group_name(ENV["OPENID"], "new_group_name")`
+
+* 移动用户分组:
+
+  `group = $client.update_group_for_openid(ENV["OPENID"], "to_groupid")`
+
+### 自定义菜单
+
+* [自定义菜单创建接口](http://mp.weixin.qq.com/wiki/index.php?title=自定义菜单创建接口)
+
+  `response = $client.create_menu(menu) # Hash or Json`
+
+* [自定义菜单查询接口](http://mp.weixin.qq.com/wiki/index.php?title=自定义菜单查询接口)
+
+  `response = $client.menu`
+
+* [自定义菜单删除接口](http://mp.weixin.qq.com/wiki/index.php?title=自定义菜单删除接口)
+
+  `response = $client.delete_menu`
+
+### [发送客服信息](http://mp.weixin.qq.com/wiki/index.php?title=发送客服信息)
+
+* 发送文本信息:
+
+  `$client.send_text_custom(to_user, content)`
+
+* 发送图片信息:
+
+  `$client.send_image_custom(to_user, media_id)`
+
+* 发送语音消息:
+
+  `$client.send_voice_custom(to_user, media_id)`
+
+* 发送视频消息:
+
+  `$client.send_video_custom(to_user, media_id, options)`
+
+* 发送音乐消息:
+
+  `$client.send_music_custom(to_user, media_id, musicurl, hqmusicurl, options)`
+
+* 发送图文消息:
+
+  `$client.send_news_custom(to_user, *articles)`
+
+## 多个公众账号情况下强烈建议使用 [Redis](http://redis.io)来保存access_token
+
+* 在微信官网中，http://mp.weixin.qq.com/wiki/index.php?title=获取access_token
+> access_token是公众号的全局唯一票据，公众号调用各接口时都需使用access_token。正常情况下access_token有效期为7200秒，重复获取将导致上次获取的access_token失效。由于获取access_token的api调用次数非常有限，建议开发者全局存储与更新access_token，频繁刷新access_token会导致api调用受限，影响自身业务。
+
+* 原因：为了避免 **多公众账号情况下** 请求次数过多以及在请求中浪费不必要的资源（重新发起http请求获取），我们使用[Redis](http://redis.io) 的`Hash` 结构，并使用appid加密后作为key来存储access_token，默认的生命周期为`7200-10=6180` 秒，详见：https://github.com/lanrion/weixin_authorize/blob/master/lib/weixin_authorize/client.rb#L71
+
+* 添加 `redis-namespace` 到你的 `Gemfile`：
+
+```ruby
+# Adds a Redis::Namespace class which can be used to namespace calls to Redis. This is useful when using a single instance of Redis with multiple, different applications.
+# http://github.com/resque/redis-namespace
+gem "redis-namespace", "~> 1.4.1"
+```
+
+* 添加被始化文件：`config/initializers/weixin_authorize.rb`
+
+```ruby
+
+# 这里修改成你的的命名空间。
+namespace = "app_name_weixin:weixin_authorize"
+redis = Redis.new(:host => "127.0.0.1", :port => "6379", :db => 15)
+
+# 每次重启时，会把当前的命令空间所有的access_token 清除掉。
+exist_keys = redis.keys("#{namespace}:*")
+exist_keys.each{|key|redis.del(key)}
+
+# Give a special namespace as prefix for Redis key, when your have more than one project used weixin_authorize, this config will make them work fine.
+redis = Redis::Namespace.new("#{namespace}", :redis => redis)
+
+WeixinAuthorize.configure do |config|
+  config.redis = redis
+end
+```
+
+* 另外一个可选项是，你可以指定存储access_token的key值，多个公众账号，建立最好用`id`值即可，保持唯一性。
+
+没有特别的需求，不建议使用。
+
+```ruby
+$client ||= WeixinAuthorize::Client.new(ENV["APPID"], ENV["APPSECRET"], "your_store_key")
+```
