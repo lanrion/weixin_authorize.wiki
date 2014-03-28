@@ -110,8 +110,23 @@ $client.is_valid? # return true or false
   `$client.create_qr_limit_scene("1234")`
 
 * 通过ticket换取二维码, 直接访问返回的链接即可显示！
+
  `$client.qr_code_url("ticket_example_value")`
 
+### [上传下载多媒体文件](http://mp.weixin.qq.com/wiki/index.php?title=上传下载多媒体文件)
+
+* 上传多媒体文件
+
+`$client.upload_media(image_file_or_path, "input_media_type")`
+
+* 下载多媒体文件
+
+**注意：媒体文件在后台保存时间为3天，即3天后media_id失效。**
+
+`$client.download_media_url(media_id)`
+
+返回一个Media远程下载链接，注意：**包含access_token值**，请务必在action层做好安全性，下载请第三方开发者自行根据[Paperclip](https://github.com/thoughtbot/paperclip)或者[Carrierwave](https://github.com/carrierwaveuploader/carrierwave)来保存。
+ 
 ## 多个公众账号情况下强烈建议使用 [Redis](http://redis.io)来保存access_token
 
 * 在微信官网中，http://mp.weixin.qq.com/wiki/index.php?title=获取access_token
