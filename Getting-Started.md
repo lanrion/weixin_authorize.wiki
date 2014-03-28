@@ -97,14 +97,16 @@ $client.is_valid? # return true or false
 
 * 发送图文消息:
 
-  `$client.send_news_custom(to_user, *articles)`
+  `$client.send_news_custom(to_user, articles=[])`
 
 ### [生成带参数的二维码](http://mp.weixin.qq.com/wiki/index.php?title=生成带参数的二维码)
 
 * 创建临时二维码
+
   `$client.create_qr_scene("123")`
 
 * 创建永久二维码
+
   `$client.create_qr_limit_scene("1234")`
 
 * 通过ticket换取二维码, 直接访问返回的链接即可显示！
