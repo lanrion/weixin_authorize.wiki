@@ -99,6 +99,17 @@ $client.is_valid? # return true or false
 
   `$client.send_news_custom(to_user, *articles)`
 
+### [生成带参数的二维码](http://mp.weixin.qq.com/wiki/index.php?title=生成带参数的二维码)
+
+* 创建临时二维码
+  `$client.create_qr_scene("123")`
+
+* 创建永久二维码
+  `$client.create_qr_limit_scene("1234")`
+
+* 通过ticket换取二维码, 直接访问返回的链接即可显示！
+ `$client.qr_code_url("ticket_example_value")`
+
 ## 多个公众账号情况下强烈建议使用 [Redis](http://redis.io)来保存access_token
 
 * 在微信官网中，http://mp.weixin.qq.com/wiki/index.php?title=获取access_token
