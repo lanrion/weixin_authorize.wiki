@@ -1,0 +1,1 @@
+Welcome to the weixin_authorize wiki!
