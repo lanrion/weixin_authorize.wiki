@@ -1,1 +1,1 @@
-Welcome to the weixin_authorize wiki!
+[Getting-Started](https://github.com/lanrion/weixin_authorize/wiki/Getting-Started)
