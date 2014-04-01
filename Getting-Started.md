@@ -126,7 +126,7 @@ $client.is_valid? # return true or false
 `$client.download_media_url(media_id)`
 
 返回一个Media远程下载链接，注意：**包含access_token值**，请务必在action层做好安全性，下载请第三方开发者自行根据[Paperclip](https://github.com/thoughtbot/paperclip)或者[Carrierwave](https://github.com/carrierwaveuploader/carrierwave)来保存。
- 
+
 ## 多个公众账号情况下强烈建议使用 [Redis](http://redis.io)来保存access_token
 
 * 在微信官网中，http://mp.weixin.qq.com/wiki/index.php?title=获取access_token
@@ -161,6 +161,8 @@ WeixinAuthorize.configure do |config|
   config.redis = redis
 end
 ```
+
+**注意，如果不做上述的redis配置，则不会使用Redis来存放access_token，直接存在当前实例中**
 
 * 另外一个可选项是，你可以指定存储access_token的key值，多个公众账号，建立最好用`id`值即可，保持唯一性。
 
