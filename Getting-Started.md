@@ -164,10 +164,22 @@ end
 
 **注意，如果不做上述的redis配置，则不会使用Redis来存放access_token，直接存在当前实例中**
 
-* 另外一个可选项是，你可以指定存储access_token的key值，多个公众账号，建立最好用`id`值即可，保持唯一性。
+* 另外一个可选项是，你可以指定存储access_token的key值，多个公众账号，建议最好用`id`值即可（插件会进行加密转换），保持唯一性。
 
 没有特别的需求，不建议使用。
 
 ```ruby
 $client ||= WeixinAuthorize::Client.new(ENV["APPID"], ENV["APPSECRET"], "your_store_key")
 ```
+
+## 特别注意事项
+`access_token` 每次请求后，上一次的access_token会失效。所以如果存储在Redis中，但同时又在另一边重新跑了一次请求access_token的操作，那么保存在Redis的access_token会失效，在开发环境下，restart你的Rails Server即可，清除所有access_token的代码如下：
+```ruby
+# 每次重启时，会把当前的命令空间所有的access_token 清除掉。
+exist_keys = redis.keys("#{namespace}:*")
+exist_keys.each{|key|redis.del(key)}
+```
+
+所以 **强烈建议在微信的沙盒测试环境下进行开发并测试** :
+微信沙盒测试平台地址： http://mp.weixin.qq.com/debug/cgi-bin/sandboxinfo?action=showinfo&t=sandbox/index
+一个微信号对应一个测试账号，申请后，app_id和app_secret_key, 一年内不会发生改变。
