@@ -4,4 +4,20 @@
 
 https://github.com/lanrion/weixin_authorize/blob/master/lib/weixin_authorize/error_handler/result_handler.rb
 
-待添加完善。。。。
+举个例子说明此用法:
+
+```ruby
+
+user_info_handler = $client.user(ENV["OPENID"])
+
+puts user_info_handler.en_msg # 打印出英文提示信息
+puts user_info_handler.cn_msg # 打印出中文提示信息
+
+if user_info_handler.is_ok? # 或者 ok?
+  user_info = user_info_handler.result # 这个方法直接返回微信的的json结果
+else
+  # 输出错误信息, 具体格式: "#{code}: #{en_msg}(#{cn_msg})."
+  user_info.full_error_messages # 或者 errors 
+end
+
+```
