@@ -117,6 +117,14 @@ $client.is_valid? # return true or false
 
 * 上传多媒体文件
 
+上传的多媒体文件有格式和大小限制，如下：
+
+图片（image）: 128K，支持JPG格式
+语音（voice）：256K，播放长度不超过60s，支持AMR\MP3格式
+视频（video）：1MB，支持MP4格式
+缩略图（thumb）：64KB，支持JPG格式
+媒体文件在后台保存时间为3天，即3天后media_id失效。
+
 `$client.upload_media(image_file_or_path, "input_media_type")`
 
  目前Master分支, 支持任何格式与任何URL形式的图片上传. 你可以指定本地图片或者远程图片, 也可以使用不同格式的比如png, ico 等格式, 或者直接自己 File.new 出来的图片.
