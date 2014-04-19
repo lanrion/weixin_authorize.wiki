@@ -119,6 +119,10 @@ $client.is_valid? # return true or false
 
 `$client.upload_media(image_file_or_path, "input_media_type")`
 
+ 目前Master分支, 支持任何格式与任何URL形式的图片上传. 你可以指定本地图片或者远程图片, 也可以使用不同格式的比如png, ico 等格式, 或者直接自己 File.new 出来的图片.
+
+另外,语音与其他类型的媒体文件,没有测试过. :) 
+
 * 下载多媒体文件
 
 **注意：媒体文件在后台保存时间为3天，即3天后media_id失效。**
