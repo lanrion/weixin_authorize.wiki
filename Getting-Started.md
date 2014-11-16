@@ -137,6 +137,17 @@ $client.is_valid? # return true or false
 
 返回一个Media远程下载链接，注意：**包含access_token值**，请务必在action层做好安全性，下载请第三方开发者自行根据[Paperclip](https://github.com/thoughtbot/paperclip)或者[Carrierwave](https://github.com/carrierwaveuploader/carrierwave)来保存。
 
+### Oauth 2 接口
+参考实现：https://github.com/lanrion/weixin_authorize/blob/master/lib%2Fweixin_authorize%2Fapi%2Foauth.rb
+用于授权，获取用户信息，或者绑定系统账号
+```ruby
+ $client.authorize_url(redirect_url)
+ # 回调后，获取code请求token或者openid:
+ sns_info = $client.get_oauth_access_token(params[:code])
+ # 再调用以下API，拉取用户信息：
+ $client.get_oauth_userinfo(openid, oauth_token)
+```
+
 ## 多个公众账号情况下强烈建议使用 [Redis](http://redis.io)来保存access_token
 
 * 在微信官网中，http://mp.weixin.qq.com/wiki/index.php?title=获取access_token
