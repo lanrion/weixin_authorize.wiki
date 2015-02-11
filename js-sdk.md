@@ -2,7 +2,16 @@
 
 ## 配置
 
-请查阅 [weixin_authorize 配置说明](https://github.com/lanrion/weixin_authorize/wiki/config)
+### 如果需要支持多个公众号，目前只提供了redis存储方案，请添加如下配置：
+```ruby
+WeixinAuthorize.configure do |config|
+  config.redis = redis
+end
+```
+
+### 如果只是一个公众号，并且你的client为全局变量，无需做任何配置，直接存储在对象中，7200s后失效。
+
+更多配置请查阅 [weixin_authorize 配置说明](https://github.com/lanrion/weixin_authorize/wiki/config)
 
 ## 基本使用方案：
 
