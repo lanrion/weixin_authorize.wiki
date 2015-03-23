@@ -1,3 +1,5 @@
+[微信开发者论坛](http://weixin-dev.com/topics)
+
 [Getting-Started](https://github.com/lanrion/weixin_authorize/wiki/Getting-Started)
 
 [JS SDK](https://github.com/lanrion/weixin_authorize/wiki/js-sdk)
