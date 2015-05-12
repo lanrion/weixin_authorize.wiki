@@ -19,7 +19,7 @@ end
 ```ruby
 # Adds a Redis::Namespace class which can be used to namespace calls to Redis. This is useful when using a single instance of Redis with multiple, different applications.
 # http://github.com/resque/redis-namespace
-gem "redis-namespace", "~> 1.4.1"
+gem "redis-namespace"
 ```
 
 * 添加被始化文件：`config/initializers/weixin_authorize.rb`
