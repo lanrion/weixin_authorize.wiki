@@ -6,6 +6,8 @@
 
 [配置统一说明](https://github.com/lanrion/weixin_authorize/wiki/config)
 
+[依赖wx_pay gem实现支付功能](https://github.com/lanrion/weixin_authorize/wiki/wx-pay)
+
 [自助实现未开发的微信API](https://github.com/lanrion/weixin_authorize/wiki/diy-your-api)
 
 [微信返回结果处理](https://github.com/lanrion/weixin_authorize/wiki/weixin-result-handler)
