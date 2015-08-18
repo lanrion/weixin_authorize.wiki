@@ -1,3 +1,7 @@
+## 接口参数说明
+请参见 [微信卡券接口参数Map](https://github.com/u0x010/weixin_doc/blob/master/card/API-Map.pdf)
+
+或参见 微信公众平台Wiki
 ## 获得 实例化client
 要创建卡券，请先实例化client
 ```ruby
