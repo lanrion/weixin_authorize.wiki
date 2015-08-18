@@ -1,24 +1,16 @@
-此wiki确保你的服务号有JS API的使用权限：
-
+请先确定你的微信公众号拥有网页服务(JS SDK)调用权限
 ## 配置
+#### 如只需实例化一个client且为全局变量，则无需做任何配置，各项token将直接存储在对象中，7200s 后自动失效。
+#### 如需实例化多个client(即多公众号方案)，[请参见配置统一说明](https://github.com/lanrion/weixin_authorize/wiki/config) (目前只提供redis存储方案)。
 
-### 如果需要支持多个公众号，目前只提供了redis存储方案，请添加如下配置：
-```ruby
-WeixinAuthorize.configure do |config|
-  config.redis = redis
-end
-```
+## 引入微信JS
 
-### 如果只是一个公众号，并且你的client为全局变量，无需做任何配置，直接存储在对象中，7200s后失效。
-
-更多配置请查阅 [weixin_authorize 配置说明](https://github.com/lanrion/weixin_authorize/wiki/config)
-
-## 基本使用方案：
-
-Layout: 
+在你实现微信功能的 View 的 Layout 中引入JS，即添加以下内容 (建议设为单独的erb然后 render)
 ```erb
 <% sign_package = $weixin_client.get_jssign_package(request.url) %>
-<%= javascript_include_tag 'weixin/jweixin-1.0.0' %>
+<!-- 引入微信JS文件(如果你的网站配置了HTTPS, 请修改为 https://res.wx.qq.com/open/js/jweixin-1.0.0.js -->
+<%= javascript_include_tag 'http://res.wx.qq.com/open/js/jweixin-1.0.0.js' %>
+
 <script>
   wx.config({
     debug: false,
@@ -87,18 +79,20 @@ Layout:
 <%= yield :weixin_api %>
 ```
 
-需要通过js定制：
+## 定制功能
+例如：
 ```erb
 <%= content_for :weixin_api do %>
   <script type="text/javascript">
     wx.ready(function () {
+      // 设置“分享给朋友”按钮点击状态及自定义分享内容
       wx.onMenuShareAppMessage({
         title: "<%= @share_title %>",
         desc: "<%= @share_desc %>",
         link: "<%= @share_url %>",
         imgUrl: "<%= @share_img %>",
       });
-
+      // 设置“分享到朋友圈”按钮点击状态及自定义分享内容
       wx.onMenuShareTimeline({
         title: "<%= @share_title %>",
         link: "<%= @share_url %>",
@@ -107,4 +101,12 @@ Layout:
     });
   </script>
 <% end %>
+```
+
+## 微信卡券 card_ext 说明
+当调用 client.card_send_preview 时需传入 signature
+示例：
+```ruby
+sign_package = $weixin_client.get_jssign_package(request.url)
+client.card_send_preview({wxname: 'zq9610'}, your_card_id, sign_package[:signature])
 ```
