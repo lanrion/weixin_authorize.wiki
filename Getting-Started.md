@@ -28,6 +28,11 @@ $client.is_valid? # return true or false
 
 ## 高级API调用
 
+### 获取自动回复规则
+* [获取自动回复规则](http://mp.weixin.qq.com/wiki/7/7b5789bb1262fb866d01b4b40b0efecb.html)
+
+    `$client.mass_autoreply_rules`
+
 ### 获取用户管理信息
 
 * [获取用户基本信息](http://mp.weixin.qq.com/wiki/index.php?title=获取用户基本信息)
@@ -140,6 +145,34 @@ $client.is_valid? # return true or false
 `$client.download_media_url(media_id)`
 
 返回一个Media远程下载链接，注意：**包含access_token值**，请务必在action层做好安全性，下载请第三方开发者自行根据[Paperclip](https://github.com/thoughtbot/paperclip)或者[Carrierwave](https://github.com/carrierwaveuploader/carrierwave)来保存。
+
+### 门店管理接口
+* [微信门店管理接口](http://mp.weixin.qq.com/wiki/16/8f182af4d8dcea02c56506306bdb2f4c.html)
+
+* 获取门店信息
+
+    `$client.poi(poi_id)`
+
+* 拉取门店列表
+
+    `$client.pois`
+
+* 新增门店
+
+    `$client.poi_add`
+
+* 修改门店
+
+    `$client.poi_update`
+
+* 删除门店
+
+    `$client.poi_delete`
+
+* 拉取门店类目表
+
+    `$client.poi_category`
+
 
 ### Oauth 2 接口
 参考实现：https://github.com/lanrion/weixin_authorize/blob/master/lib%2Fweixin_authorize%2Fapi%2Foauth.rb
