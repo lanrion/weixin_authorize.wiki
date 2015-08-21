@@ -102,11 +102,3 @@
   </script>
 <% end %>
 ```
-
-## 微信卡券 card_ext 说明
-当调用 client.card_send_preview 时需传入 signature
-示例：
-```ruby
-sign_package = $weixin_client.get_jssign_package(request.url)
-client.card_send_preview({wxname: 'zq9610'}, your_card_id, sign_package[:signature])
-```
