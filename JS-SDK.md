@@ -8,8 +8,8 @@
 在你实现微信功能的 View 的 Layout 中引入JS，即添加以下内容 (建议设为单独的erb然后 render)
 ```erb
 <% sign_package = $weixin_client.get_jssign_package(request.url) %>
-<!-- 引入微信JS文件(如果你的网站配置了HTTPS, 请修改为 https://res.wx.qq.com/open/js/jweixin-1.0.0.js -->
-<%= javascript_include_tag 'http://res.wx.qq.com/open/js/jweixin-1.0.0.js' %>
+<!-- 此处不是错误，"//" 为自适应HTTP/HTTPS头，无需添加HTTP/HTTPS。 -->
+<%= javascript_include_tag '//res.wx.qq.com/open/js/jweixin-1.0.0.js' %>
 
 <script>
   wx.config({
