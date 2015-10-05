@@ -27,7 +27,7 @@ WxPay.extra_rest_client_options = {timeout: 2, open_timeout: 3}
 # }
 ```
 
-## 生成预支付ID
+## 统一下单，生成预支付ID
 order.rb：
 ```ruby
   # 只有当微信支付时使用到，订单一旦确认(confirm)，即进行获取
@@ -160,7 +160,7 @@ class PayNotifiesController < ActionController::Base
       }.to_xml(root: 'xml', dasherize: false)
     else
       render xml: {
-        return_code: "SUCCESS",
+        return_code: "FAIL",
         return_msg: "签名失败"
       }.to_xml(root: 'xml', dasherize: false)
     end
