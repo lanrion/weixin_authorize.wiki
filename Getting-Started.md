@@ -21,7 +21,7 @@ bundle
 # 创建一个实例
 $client ||= WeixinAuthorize::Client.new(ENV["APPID"], ENV["APPSECRET"])
 ```
-* 为了避免用户填写app_id和app_secret出错，请务必在保存或者更新操作时，对其做验证。
+* 为了避免用户填写app_id和app_secret出错，请务必在初始化client时，对其做验证，**注意：不是每次调用微信API时调用**。
 ```ruby
 $client.is_valid? # return true or false
 ```
