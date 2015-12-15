@@ -108,15 +108,15 @@ $client.is_valid? # return true or false
 
 * 创建临时二维码
 
-  `$client.create_qr_scene("123")`
+  `$client.create_qr_scene("123", 1800)`
 
 * 创建永久二维码（数字ID）
 
-  `$client.create_qr_limit_scene(1234)`
+  `$client.create_qr_limit_scene({scene_id: 1234})`
 
 * 创建永久二维码（字符串）
 
-  `$client.create_qr_limit_str_scene("concrete_scene")`
+  `$client.create_qr_limit_str_scene({scene_str: "concrete_scene"})`
 
 * 通过ticket换取二维码, 直接访问返回的链接即可显示！
 
