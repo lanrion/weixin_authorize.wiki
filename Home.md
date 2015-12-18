@@ -12,6 +12,8 @@
 
 [微信返回结果处理](https://github.com/lanrion/weixin_authorize/wiki/weixin-result-handler)
 
+[获取openid](https://github.com/lanrion/weixin_authorize/wiki/get-openid)
+
 [开发注意事项](https://github.com/lanrion/weixin_authorize/wiki/develop-notes)
 
 如果你觉得我的gem对你有帮助，欢迎打赏支持，:smile:
