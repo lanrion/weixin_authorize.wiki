@@ -1,3 +1,5 @@
+此wiki针对：https://github.com/lanrion/weixin_authorize/pull/73
+
 ## 接口参数说明
 请参见 [微信卡券接口参数Map](https://github.com/u0x010/weixin_doc/blob/master/card/API-Map.pdf)
 
