@@ -227,7 +227,7 @@ end
 没有特别的需求，不建议使用。
 
 ```ruby
-$client ||= WeixinAuthorize::Client.new(ENV["APPID"], ENV["APPSECRET"], "your_store_key")
+$client ||= WeixinAuthorize::Client.new(ENV["APPID"], ENV["APPSECRET"], redis_key: "your_store_key")
 ```
 
 ## 特别注意事项
